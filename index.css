@@ -199,14 +199,20 @@ img {
     left: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(11, 17, 32, 0.62);
+    background: transparent;
+    pointer-events: none;
+}
+
+.header-top-bar {
+    pointer-events: auto;
+    background: rgba(11, 17, 32, 0.58);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     transition: all 0.35s var(--ease-out-expo);
 }
 
-.header.scrolled {
+.header.scrolled .header-top-bar {
     background: rgba(11, 17, 32, 0.92);
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.08);
 }
@@ -228,11 +234,12 @@ img {
     display: none;
 }
 
-/* Always-Visible Dual Audience Switcher Bar */
+/* Floating Transparent Dual Audience Switcher Pill (zero full-width dark strip) */
 .audience-switcher-bar {
-    background: rgba(6, 10, 20, 0.88);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 7px 0;
+    background: transparent;
+    border: none;
+    padding: 10px 0 0;
+    pointer-events: none;
 }
 
 .audience-switcher-inner {
@@ -241,15 +248,17 @@ img {
 }
 
 .audience-segmented {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
-    width: 100%;
-    max-width: 620px;
     padding: 4px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.56);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 28px rgba(4, 8, 18, 0.32);
 }
 
 .audience-tab {
@@ -257,11 +266,11 @@ img {
     align-items: center;
     justify-content: center;
     gap: 7px;
-    padding: 8px 12px;
-    border-radius: 10px;
+    padding: 7px 16px;
+    border-radius: 999px;
     font-size: 13px;
     font-weight: 700;
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(255, 255, 255, 0.86);
     text-align: center;
     transition: all 0.25s var(--ease-out-expo);
     white-space: nowrap;
@@ -2480,7 +2489,8 @@ img {
     .header-action { gap: 8px; }
     .btn-call { padding: 8px 13px; font-size: 12.5px; gap: 6px; }
     .mobile-nav-toggle { width: 36px; height: 36px; font-size: 17px; border-radius: 9px; }
-    .audience-switcher-bar { padding: 6px 0; }
+    .audience-switcher-bar { padding: 8px 0 0; }
+    .audience-segmented { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
     .audience-tab { padding: 7px 8px; font-size: 12px; gap: 5px; }
     .audience-badge { font-size: 9px; padding: 2px 5px; }
     .hero { padding-top: 128px; padding-bottom: 52px; }

@@ -310,6 +310,12 @@ ul { list-style: none; }
   position: sticky;
   top: 0;
   z-index: 100;
+  background: transparent;
+  pointer-events: none;
+}
+
+.site-header-top {
+  pointer-events: auto;
   background: var(--header-bg);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -317,7 +323,7 @@ ul { list-style: none; }
   transition: box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-.site-header.scrolled {
+.site-header.scrolled .site-header-top {
   box-shadow: var(--shadow-sm);
 }
 
@@ -329,11 +335,13 @@ ul { list-style: none; }
   gap: 12px;
 }
 
-/* Always-Visible Dual Audience Switcher Bar on /doi-tac */
+/* Floating Dual Audience Switcher Pill on /doi-tac (zero horizontal bar strip) */
 .tech-audience-bar {
-  border-top: 1px solid var(--line);
-  background: var(--surface-subtle);
-  padding: 7px 0;
+  background: transparent;
+  border: none;
+  padding: 10px 0 0;
+  margin-bottom: -52px;
+  pointer-events: none;
 }
 
 .tech-audience-inner {
@@ -342,16 +350,17 @@ ul { list-style: none; }
 }
 
 .tech-audience-segmented {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
   gap: 6px;
-  width: 100%;
-  max-width: 620px;
   padding: 4px;
-  border-radius: 14px;
-  background: var(--surface);
+  border-radius: 999px;
+  background: var(--header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--line-strong);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
 }
 
 .tech-aud-tab {
@@ -359,8 +368,8 @@ ul { list-style: none; }
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: 7px 16px;
+  border-radius: 999px;
   font-size: 13px;
   font-weight: 700;
   color: var(--muted);
@@ -563,7 +572,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .hero-section {
   position: relative;
   isolation: isolate;
-  padding: 72px 0 60px;
+  padding: 88px 0 60px;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
   background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
@@ -2488,7 +2497,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 
 @media (max-width: 768px) {
-  .hero-section { padding: 42px 0 40px; }
+  .hero-section { padding: 68px 0 40px; }
   .aud-sub-hide { display: none; }
   .hero-tracks { grid-template-columns: 1fr; }
   .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2508,6 +2517,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .brand-mark { width: 36px; height: 36px; border-radius: 9px; }
   .brand-name { font-size: 16.5px; }
   .brand-sub { font-size: 9.5px; }
+  .tech-audience-bar { padding: 8px 0 0; margin-bottom: -48px; }
+  .tech-audience-segmented { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
   .tech-aud-tab { padding: 7px 8px; font-size: 12px; gap: 5px; }
   .aud-booking-pill { font-size: 9.5px; padding: 2px 5px; }
   .track-card, .bento-card { padding: 20px 18px; }
