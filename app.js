@@ -355,18 +355,41 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 10. SUBTLE LIVE SOCIAL PROOF TOAST
+    // 10. SUBTLE LIVE SOCIAL PROOF TOAST WITH REAL PASSENGER AVATARS
     const liveToast = document.getElementById('live-booking-toast');
+    const toastAvatarImg = document.getElementById('toast-avatar-img');
     const toastCustomer = document.getElementById('toast-customer');
     const toastTrip = document.getElementById('toast-trip');
     const toastClose = document.getElementById('toast-close');
 
     const RECENT_BOOKINGS = [
-        { name: 'Chị Minh Ngọc (Cầu Giấy)', trip: 'Vừa đặt Bao xe 5 chỗ đi Bãi Cháy · 2 phút trước' },
-        { name: 'Anh Quốc Bảo (TP. Hạ Long)', trip: 'Vừa đặt 2 ghế Xe ghép lên Thanh Xuân · 4 phút trước' },
-        { name: 'Gia đình Anh Hưng (Tây Hồ)', trip: 'Vừa đặt Bao xe 7 chỗ đi Tuần Châu · 6 phút trước' },
-        { name: 'Chị Phương Thảo (Hòn Gai)', trip: 'Vừa đặt 1 ghế Xe ghép đi Mỹ Đình · 8 phút trước' }
+        {
+            name: 'Chị Thanh Hằng',
+            avatar: 'assets/khach-thanh-hang.jpg?v=20261209v6',
+            trip: 'Vừa đặt 2 ghế Xe ghép Cầu Giấy ➔ Bãi Cháy · 2 phút trước'
+        },
+        {
+            name: 'Chị Thu Trang',
+            avatar: 'assets/khach-thu-trang.jpg?v=20261209v6',
+            trip: 'Vừa đặt Bao xe 5 chỗ Mỹ Đình ➔ Hạ Long · 4 phút trước'
+        },
+        {
+            name: 'Anh Thành Minh',
+            avatar: 'assets/khach-thanh-minh.jpg?v=20261209v6',
+            trip: 'Vừa đặt 2 ghế Xe ghép Hòn Gai ➔ Thanh Xuân · 6 phút trước'
+        },
+        {
+            name: 'Anh Hùng SG',
+            avatar: 'assets/khach-hung-sg.jpg?v=20261209v6',
+            trip: 'Vừa đặt Bao xe 7 chỗ Nội Bài ➔ Tuần Châu · 8 phút trước'
+        }
     ];
+
+    // Preload tiny portrait avatars (~8KB each) for zero-flicker swaps
+    RECENT_BOOKINGS.forEach(item => {
+        const preload = new Image();
+        preload.src = item.avatar;
+    });
 
     let toastDismissed = false;
     let toastIndex = 0;
@@ -382,19 +405,23 @@ document.addEventListener('DOMContentLoaded', () => {
         if (toastDismissed || !liveToast) return;
         const item = RECENT_BOOKINGS[toastIndex % RECENT_BOOKINGS.length];
         toastIndex++;
+        if (toastAvatarImg) {
+            toastAvatarImg.src = item.avatar;
+            toastAvatarImg.alt = item.name;
+        }
         if (toastCustomer) toastCustomer.textContent = item.name;
         if (toastTrip) toastTrip.textContent = item.trip;
         liveToast.classList.add('show');
 
         setTimeout(() => {
             if (liveToast) liveToast.classList.remove('show');
-        }, 5200);
+        }, 5600);
     }
 
     setTimeout(() => {
         cycleBookingToast();
-        setInterval(cycleBookingToast, 15000);
-    }, 6500);
+        setInterval(cycleBookingToast, 13000);
+    }, 4500);
 
     // 11. ACTIVE NAV LINK ON SCROLL
     const sections = document.querySelectorAll('section[id]');

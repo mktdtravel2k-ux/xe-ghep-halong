@@ -2150,14 +2150,32 @@ img {
 }
 
 .toast-avatar {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, var(--primary), #BE123C);
-    display: grid;
-    place-items: center;
-    font-size: 15px;
+    width: 44px;
+    height: 44px;
+    position: relative;
     flex-shrink: 0;
+}
+
+.toast-avatar img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    display: block;
+}
+
+.toast-live-dot {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #10B981;
+    border: 2px solid #0F172A;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.65);
 }
 
 .toast-body {
@@ -2464,7 +2482,16 @@ img {
     }
     .steps-connector-line { display: none; }
     .live-booking-toast {
-        display: none;
+        left: 14px;
+        bottom: 18px;
+        max-width: calc(100vw - 92px);
+        padding: 10px 12px;
+        gap: 10px;
+    }
+    .toast-avatar,
+    .toast-avatar img {
+        width: 40px;
+        height: 40px;
     }
     .eco-dual-cards {
         grid-template-columns: 1fr;

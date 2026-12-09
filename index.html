@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="index.css?v=20261209v5">
+    <link rel="stylesheet" href="index.css?v=20261209v6">
 </head>
 <body>
 
@@ -686,10 +686,13 @@
 
     <!-- Subtle Live Booking Proof Toast (Dismissible) -->
     <div class="live-booking-toast" id="live-booking-toast" role="status" aria-live="polite">
-        <div class="toast-avatar"><i class="fa-solid fa-car-side"></i></div>
+        <div class="toast-avatar">
+            <img id="toast-avatar-img" src="assets/khach-thanh-hang.jpg?v=20261209v6" alt="Chị Thanh Hằng" width="44" height="44">
+            <span class="toast-live-dot" aria-hidden="true"></span>
+        </div>
         <div class="toast-body">
-            <strong id="toast-customer">Chị Minh Ngọc (Cầu Giấy)</strong>
-            <span id="toast-trip">Vừa đặt Bao xe 5 chỗ đi Bãi Cháy · 3 phút trước</span>
+            <strong id="toast-customer">Chị Thanh Hằng</strong>
+            <span id="toast-trip">Vừa đặt 2 ghế Xe ghép Cầu Giấy ➔ Bãi Cháy · 2 phút trước</span>
         </div>
         <button type="button" class="toast-close" id="toast-close" aria-label="Đóng thông báo">×</button>
     </div>
@@ -743,6 +746,6 @@
     </div>
 
     <!-- Custom Script -->
-    <script src="app.js?v=20261209v4"></script>
+    <script src="app.js?v=20261209v6"></script>
 </body>
 </html>
