@@ -395,93 +395,86 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const IOS_PRESETS = {
-    'hn-hl': {
-      ms: '11.4 ms',
-      route: 'Hà Nội ⇄ Hạ Long',
-      time: '06:00 – 20:30',
-      fare: '≥ 450.000đ / ≥ 1.100.000đ',
-      title: 'Bao xe 5 chỗ Thanh Xuân → Bãi Cháy',
-      detail: 'Đón 15:30 hôm nay · Cước 1.100.000đ · Cao tốc 5B',
-      speech: 'Có lịch phù hợp mới: Bao xe 5 chỗ từ Thanh Xuân đi Bãi Cháy lúc 15 giờ 30, cước 1 triệu 100 nghìn đồng.'
+    'canh-lich': {
+      caption: '<strong>Màn hình Canh lịch trực tiếp:</strong> Hiển thị tức thì cuốc mới khớp điều kiện từ 50+ nhóm kết nối với nút Nhận chuyến &amp; Thu hồi 1 chạm.',
+      speech: 'Có lịch mới khớp lộ trình: 22 giờ đến 22 giờ 30 xe 16 chỗ từ khách sạn Pullman Hải Phòng đi Bệnh viện Đống Đa Hà Nội, cước 1 triệu 800 nghìn.'
     },
-    'noibai': {
-      ms: '9.8 ms',
-      route: 'Nội Bài ⇄ Hạ Long · Cẩm Phả',
-      time: '04:30 – 23:00',
-      fare: '≥ 500.000đ / ≥ 1.200.000đ',
-      title: 'Đón sảnh T2 Nội Bài về Hòn Gai',
-      detail: 'Hạ cánh 17:15 · Bao xe riêng · Cước 1.250.000đ',
-      speech: 'Có lịch sân bay mới: Bao xe đón sảnh T2 Nội Bài về Hòn Gai lúc 17 giờ 15, cước 1 triệu 250 nghìn đồng.'
+    'loc-tuyen': {
+      caption: '<strong>Bộ lọc từ khóa địa danh chuyên sâu:</strong> Cài đặt sẵn từng chiều Hà Nội → Hạ Long và Hạ Long → Hà Nội phủ trọn các quận, khu đô thị, điểm đón.',
+      speech: 'Đã kích hoạt bộ lọc hai chiều Hà Nội đi Hạ Long và Hạ Long về Hà Nội theo danh sách địa danh ưu tiên.'
     },
-    'vip7': {
-      ms: '12.1 ms',
-      route: 'Quảng Ninh ⇄ Hà Nội (SUV 7 Chỗ)',
-      time: '07:00 – 19:00',
-      fare: '≥ 1.200.000đ (Xe riêng)',
-      title: 'Bao xe 7 chỗ Tuần Châu → Hồ Tây',
-      detail: 'Khởi hành 09:00 sáng mai · Gia đình 5 người · 1.200.000đ',
-      speech: 'Có lịch xe 7 chỗ mới: Đón gia đình tại Tuần Châu đi Hồ Tây 9 giờ sáng mai, cước 1 triệu 200 nghìn đồng.'
+    'giong-doc': {
+      caption: '<strong>Đọc lịch thành tiếng khi lái xe:</strong> Tùy chỉnh tốc độ giọng đọc (0,8x – 1,5x), âm báo lịch mới và thông báo xác nhận rảnh tay trên đường.',
+      speech: 'Có lịch phù hợp mới: Bao xe 5 chỗ từ Thanh Xuân đi Bãi Cháy, cước 1 triệu 100 nghìn đồng. Đã gửi phản hồi nhận chuyến.'
+    },
+    'cau-hinh': {
+      caption: '<strong>Tùy biến linh hoạt theo nhu cầu tài xế:</strong> Chủ động bật tắt chế độ chỉ nhận 1 chuyến 1 lần, độ trễ phản hồi và thêm không giới hạn tuyến ruột.',
+      speech: 'Chế độ chỉ nhận 1 chuyến 1 lần đã sẵn sàng. Hệ thống sẽ tự động tạm dừng sau khi bạn chốt được chuyến phù hợp.'
     }
   };
 
-  let currentSpeechText = IOS_PRESETS['hn-hl'].speech;
+  let currentSpeechText = IOS_PRESETS['canh-lich'].speech;
   const iosPresetBtns = document.querySelectorAll('.ios-preset-btn');
-  const iosMsBadge = document.getElementById('ios-ms-badge');
-  const iosFilterRoute = document.getElementById('ios-filter-route');
-  const iosFilterTime = document.getElementById('ios-filter-time');
-  const iosFilterFare = document.getElementById('ios-filter-fare');
-  const iosMatchLatency = document.getElementById('ios-match-latency');
-  const iosMatchTitle = document.getElementById('ios-match-title');
-  const iosMatchDetail = document.getElementById('ios-match-detail');
-  const iosMatchCard = document.getElementById('ios-match-card');
+  const iosRealShots = document.querySelectorAll('.ios-real-shot');
+  const iosScreenCaption = document.getElementById('ios-screen-caption');
   const dynamicIsland = document.getElementById('dynamic-island');
-  const voiceWaveBars = document.getElementById('voice-wave-bars');
   const btnVoicePreview = document.getElementById('btn-voice-preview');
   const iosVoiceStatus = document.getElementById('ios-voice-status');
 
+  // Preload all 4 real iOS screenshots so tab switching is instant
+  iosRealShots.forEach(img => {
+    if (img.getAttribute('src')) {
+      const pre = new Image();
+      pre.src = img.getAttribute('src');
+    }
+  });
+
+  function activateIosScreen(key) {
+    const preset = IOS_PRESETS[key];
+    if (!preset) return;
+
+    iosPresetBtns.forEach(b => b.classList.toggle('active', b.dataset.iosPreset === key));
+    iosRealShots.forEach(img => img.classList.toggle('active', img.dataset.iosScreen === key));
+
+    if (iosScreenCaption) iosScreenCaption.innerHTML = preset.caption;
+    currentSpeechText = preset.speech;
+
+    if (dynamicIsland) {
+      dynamicIsland.classList.add('island-ping');
+      setTimeout(() => dynamicIsland.classList.remove('island-ping'), 420);
+    }
+  }
+
   iosPresetBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const preset = IOS_PRESETS[btn.dataset.iosPreset];
-      if (!preset) return;
-
-      iosPresetBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      if (iosMsBadge) iosMsBadge.textContent = preset.ms;
-      if (iosFilterRoute) iosFilterRoute.textContent = preset.route;
-      if (iosFilterTime) iosFilterTime.textContent = preset.time;
-      if (iosFilterFare) iosFilterFare.textContent = preset.fare;
-      if (iosMatchLatency) iosMatchLatency.textContent = `Phản hồi ${preset.ms}`;
-      if (iosMatchTitle) iosMatchTitle.textContent = preset.title;
-      if (iosMatchDetail) iosMatchDetail.textContent = preset.detail;
-      currentSpeechText = preset.speech;
-
-      if (dynamicIsland) {
-        dynamicIsland.classList.add('island-ping');
-        setTimeout(() => dynamicIsland.classList.remove('island-ping'), 420);
-      }
-      if (iosMatchCard) {
-        iosMatchCard.classList.remove('ios-spring');
-        void iosMatchCard.offsetWidth;
-        iosMatchCard.classList.add('ios-spring');
-      }
+      activateIosScreen(btn.dataset.iosPreset);
     });
   });
+
+  // Also allow clicking directly on the iPhone screen to cycle through the 4 real screenshots
+  const iphoneScreenReal = document.querySelector('.iphone-screen-real');
+  const screenKeys = Object.keys(IOS_PRESETS);
+  if (iphoneScreenReal) {
+    iphoneScreenReal.style.cursor = 'pointer';
+    iphoneScreenReal.title = 'Chạm để chuyển xem màn hình tiếp theo';
+    iphoneScreenReal.addEventListener('click', () => {
+      const activeBtn = document.querySelector('.ios-preset-btn.active');
+      const curIdx = activeBtn ? screenKeys.indexOf(activeBtn.dataset.iosPreset) : 0;
+      const nextKey = screenKeys[(curIdx + 1) % screenKeys.length];
+      activateIosScreen(nextKey);
+    });
+  }
 
   if (btnVoicePreview) {
     btnVoicePreview.addEventListener('click', () => {
       if (iosVoiceStatus) {
-        iosVoiceStatus.innerHTML = '<i class="fa-solid fa-volume-high"></i> Đang phát giọng đọc tiếng Việt...';
+        iosVoiceStatus.textContent = 'Đang đọc mẫu lịch tiếng Việt...';
       }
-      if (voiceWaveBars) voiceWaveBars.classList.add('speaking');
-      btnVoicePreview.textContent = 'Đang đọc...';
 
       const resetVoiceUI = () => {
         if (iosVoiceStatus) {
-          iosVoiceStatus.innerHTML = '<i class="fa-solid fa-volume-high"></i> Đọc lịch qua Bluetooth xe';
+          iosVoiceStatus.textContent = 'Nghe thử giọng đọc lịch';
         }
-        if (voiceWaveBars) voiceWaveBars.classList.remove('speaking');
-        btnVoicePreview.textContent = 'Nghe thử';
       };
 
       if ('speechSynthesis' in window) {

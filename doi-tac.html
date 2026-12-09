@@ -33,7 +33,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-  <link rel="stylesheet" href="doi-tac.css?v=20261209v5">
+  <link rel="stylesheet" href="doi-tac.css?v=20261209v7">
 </head>
 <body>
 
@@ -509,84 +509,74 @@
       </div>
 
       <div class="bento-grid-12">
-        <!-- Left 5 Cols: Interactive 3D iPhone Pro Mockup -->
+        <!-- Left 5 Cols: Real iOS App Screenshots inside Interactive 3D iPhone Pro Frame -->
         <article class="bento-card bento-span-5 ios-showcase-card bento-spotlight" data-reveal data-delay="0">
-          <div class="ios-preset-bar" role="tablist" aria-label="Chọn kịch bản lọc lịch trên iPhone">
-            <button type="button" class="ios-preset-btn active" data-ios-preset="hn-hl">Hà Nội ⇄ Hạ Long</button>
-            <button type="button" class="ios-preset-btn" data-ios-preset="noibai">Chuyên Sân bay Nội Bài</button>
-            <button type="button" class="ios-preset-btn" data-ios-preset="vip7">Bao xe 7 chỗ Gia đình</button>
+          <div class="ios-preset-bar" role="tablist" aria-label="Xem giao diện thực tế trên iPhone">
+            <button type="button" class="ios-preset-btn active" data-ios-preset="canh-lich">1 · Canh lịch</button>
+            <button type="button" class="ios-preset-btn" data-ios-preset="loc-tuyen">2 · Bộ lọc tuyến</button>
+            <button type="button" class="ios-preset-btn" data-ios-preset="giong-doc">3 · Giọng đọc</button>
+            <button type="button" class="ios-preset-btn" data-ios-preset="cau-hinh">4 · Chế độ nhận</button>
           </div>
 
           <div class="iphone-3d-stage" id="iphone-3d-stage">
             <div class="iphone-ambient-halo" aria-hidden="true"></div>
-            <div class="iphone-mockup" id="iphone-mockup" aria-label="Mô phỏng giao diện Trợ lý iPhone HaLong Connect">
+            <div class="iphone-mockup iphone-real-frame" id="iphone-mockup" aria-label="Giao diện thực tế ứng dụng trên iPhone">
               <div class="iphone-glare" aria-hidden="true"></div>
-              <div class="iphone-screen tabular">
-                <div class="iphone-statusbar">
-                  <span>09:41</span>
-                  <span>5G · 100%</span>
+              <div class="iphone-screen-real">
+                <div class="iphone-hardware-island" id="dynamic-island" aria-hidden="true">
+                  <span class="hardware-camera-lens"></span>
                 </div>
 
-                <div class="dynamic-island" id="dynamic-island">
-                  <span class="island-live">
-                    <span class="island-live-dot"></span>
-                    <span>Trợ lý Lọc Lịch BẬT</span>
-                  </span>
-                  <div class="voice-wave" id="voice-wave-bars" aria-hidden="true">
-                    <span></span><span></span><span></span><span></span>
-                  </div>
-                </div>
-
-                <div class="ios-app-head">
-                  <div class="ios-app-title">
-                    <img src="assets/hc.png?v=20261209v4" alt="HC iOS" width="28" height="28">
-                    <div>
-                      <strong>HaLong Connect iOS</strong>
-                      <small>Chế độ Rảnh tay Khi lái xe</small>
-                    </div>
-                  </div>
-                  <span class="ios-latency-tag" id="ios-ms-badge">11.4 ms</span>
-                </div>
-
-                <div class="ios-filter-box">
-                  <div class="ios-filter-row">
-                    <span>Tuyến ưu tiên:</span>
-                    <strong id="ios-filter-route">Hà Nội ⇄ Hạ Long</strong>
-                  </div>
-                  <div class="ios-filter-row">
-                    <span>Khung giờ trống:</span>
-                    <strong id="ios-filter-time">06:00 – 20:30</strong>
-                  </div>
-                  <div class="ios-filter-row">
-                    <span>Ngưỡng cước nhận:</span>
-                    <strong id="ios-filter-fare">≥ 450.000đ / ≥ 1.100.000đ</strong>
-                  </div>
-                </div>
-
-                <div class="ios-match-card" id="ios-match-card">
-                  <div class="ios-match-top">
-                    <span class="ios-match-badge">✓ Khớp 100% tiêu chí</span>
-                    <span class="ios-match-ms" id="ios-match-latency">Phản hồi 11.4ms</span>
-                  </div>
-                  <div class="ios-match-route" id="ios-match-title">
-                    Bao xe 5 chỗ Thanh Xuân → Bãi Cháy
-                  </div>
-                  <div class="ios-match-meta" id="ios-match-detail">
-                    Đón 15:30 hôm nay · Cước 1.100.000đ · Cao tốc 5B
-                  </div>
-
-                  <div class="ios-voice-bar">
-                    <span id="ios-voice-status"><i class="fa-solid fa-volume-high"></i> Đọc lịch qua Bluetooth xe</span>
-                    <button type="button" class="btn-voice-preview" id="btn-voice-preview">
-                      Nghe thử
-                    </button>
-                  </div>
-
-                  <button type="button" class="ios-confirm-pill btn-shimmer" data-open-modal="register" data-preset="ios-trial">
-                    Trải nghiệm trên iPhone của bạn →
-                  </button>
-                </div>
+                <img
+                  src="assets/app-ios-canh-lich.jpg?v=20261209v7"
+                  alt="Màn hình Canh lịch thời gian thực trên iPhone"
+                  class="ios-real-shot active"
+                  data-ios-screen="canh-lich"
+                  width="270"
+                  height="587"
+                >
+                <img
+                  src="assets/app-ios-loc-tuyen.jpg?v=20261209v7"
+                  alt="Màn hình Bộ lọc tuyến Hà Nội - Hạ Long trên iPhone"
+                  class="ios-real-shot"
+                  data-ios-screen="loc-tuyen"
+                  width="270"
+                  height="587"
+                  loading="lazy"
+                >
+                <img
+                  src="assets/app-ios-giong-doc.jpg?v=20261209v7"
+                  alt="Màn hình Cài đặt đọc lịch thành tiếng và tốc độ giọng đọc"
+                  class="ios-real-shot"
+                  data-ios-screen="giong-doc"
+                  width="270"
+                  height="587"
+                  loading="lazy"
+                >
+                <img
+                  src="assets/app-ios-cau-hinh.jpg?v=20261209v7"
+                  alt="Màn hình Cấu hình kiểu trả lời và thêm tuyến cần canh"
+                  class="ios-real-shot"
+                  data-ios-screen="cau-hinh"
+                  width="270"
+                  height="587"
+                  loading="lazy"
+                >
               </div>
+            </div>
+          </div>
+
+          <div class="ios-real-footer">
+            <p class="ios-screen-caption" id="ios-screen-caption">
+              <strong>Màn hình Canh lịch trực tiếp:</strong> Hiển thị tức thì cuốc mới khớp điều kiện từ 50+ nhóm kết nối với nút Nhận chuyến &amp; Thu hồi 1 chạm.
+            </p>
+            <div class="ios-real-actions">
+              <button type="button" class="btn-voice-preview" id="btn-voice-preview">
+                <i class="fa-solid fa-volume-high"></i> <span id="ios-voice-status">Nghe thử giọng đọc lịch</span>
+              </button>
+              <button type="button" class="btn btn-crimson btn-sm btn-shimmer" data-open-modal="register" data-preset="ios-trial">
+                <span>Dùng thử trên iPhone →</span>
+              </button>
             </div>
           </div>
         </article>
@@ -1066,6 +1056,6 @@
     </div>
   </div>
 
-  <script src="doi-tac.js?v=20261209v4"></script>
+  <script src="doi-tac.js?v=20261209v7"></script>
 </body>
 </html>
