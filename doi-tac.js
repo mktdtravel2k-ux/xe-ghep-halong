@@ -372,127 +372,70 @@ document.addEventListener('DOMContentLoaded', () => {
     calcTier.addEventListener('change', updateCalcOutput);
   }
 
-  // 8. PRODUCT 02: 3D INTERACTIVE iPHONE TILT, ROUTE PRESETS & VOICE PREVIEW
-  const iphoneStage = document.getElementById('iphone-3d-stage');
-  const iphoneMockup = document.getElementById('iphone-mockup');
+  // 8. PRODUCT 02: 6-POSTER APP STORE GALLERY SCROLL & LIGHTBOX ZOOM
+  const posterTrack = document.getElementById('appstore-poster-track');
+  const asPrevBtn = document.getElementById('as-prev-btn');
+  const asNextBtn = document.getElementById('as-next-btn');
+  const posterItems = document.querySelectorAll('.as-poster-item');
+  const modalPosterZoom = document.getElementById('modal-poster-zoom');
+  const posterLbImg = document.getElementById('poster-lb-img');
+  const posterLbPrev = document.getElementById('poster-lb-prev');
+  const posterLbNext = document.getElementById('poster-lb-next');
 
-  if (iphoneStage && iphoneMockup) {
-    iphoneStage.addEventListener('pointermove', e => {
-      if (window.innerWidth < 900) return;
-      const rect = iphoneStage.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / rect.width - 0.5;
-      const ny = (e.clientY - rect.top) / rect.height - 0.5;
-      const rotY = nx * 12;
-      const rotX = -ny * 10;
-      iphoneMockup.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-      iphoneMockup.style.setProperty('--gx', `${((nx + 0.5) * 100).toFixed(1)}%`);
-      iphoneMockup.style.setProperty('--gy', `${((ny + 0.5) * 100).toFixed(1)}%`);
+  const POSTER_SOURCES = [
+    { src: 'assets/poster-1-toc-do-5ms.jpg?v=20261209v8', alt: 'AutoBổ - Bổ lịch chỉ 0,005 giây (Chỉ 5 ms)' },
+    { src: 'assets/poster-2-canh-lich.jpg?v=20261209v8', alt: 'AutoBổ - Bắt lịch mới nhận 1 chạm' },
+    { src: 'assets/poster-3-chon-nhom.jpg?v=20261209v8', alt: 'AutoBổ - Chọn đúng nhóm cần canh' },
+    { src: 'assets/poster-4-loc-tuyen.jpg?v=20261209v8', alt: 'AutoBổ - Lọc chuẩn tuyến đúng điểm đón' },
+    { src: 'assets/poster-5-mot-keo.jpg?v=20261209v8', alt: 'AutoBổ - Chốt 1 kèo tự động dừng' },
+    { src: 'assets/poster-6-giong-doc.jpg?v=20261209v8', alt: 'AutoBổ - Đọc lịch lớn rảnh tay lái xe' }
+  ];
+
+  if (posterTrack && asPrevBtn && asNextBtn) {
+    asPrevBtn.addEventListener('click', () => {
+      posterTrack.scrollBy({ left: -290, behavior: 'smooth' });
     });
-
-    iphoneStage.addEventListener('pointerleave', () => {
-      iphoneMockup.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    asNextBtn.addEventListener('click', () => {
+      posterTrack.scrollBy({ left: 290, behavior: 'smooth' });
     });
   }
 
-  const IOS_PRESETS = {
-    'canh-lich': {
-      caption: '<strong>Màn hình Canh lịch trực tiếp:</strong> Hiển thị tức thì cuốc mới khớp điều kiện từ 50+ nhóm kết nối với nút Nhận chuyến &amp; Thu hồi 1 chạm.',
-      speech: 'Có lịch mới khớp lộ trình: 22 giờ đến 22 giờ 30 xe 16 chỗ từ khách sạn Pullman Hải Phòng đi Bệnh viện Đống Đa Hà Nội, cước 1 triệu 800 nghìn.'
-    },
-    'loc-tuyen': {
-      caption: '<strong>Bộ lọc từ khóa địa danh chuyên sâu:</strong> Cài đặt sẵn từng chiều Hà Nội → Hạ Long và Hạ Long → Hà Nội phủ trọn các quận, khu đô thị, điểm đón.',
-      speech: 'Đã kích hoạt bộ lọc hai chiều Hà Nội đi Hạ Long và Hạ Long về Hà Nội theo danh sách địa danh ưu tiên.'
-    },
-    'giong-doc': {
-      caption: '<strong>Đọc lịch thành tiếng khi lái xe:</strong> Tùy chỉnh tốc độ giọng đọc (0,8x – 1,5x), âm báo lịch mới và thông báo xác nhận rảnh tay trên đường.',
-      speech: 'Có lịch phù hợp mới: Bao xe 5 chỗ từ Thanh Xuân đi Bãi Cháy, cước 1 triệu 100 nghìn đồng. Đã gửi phản hồi nhận chuyến.'
-    },
-    'cau-hinh': {
-      caption: '<strong>Tùy biến linh hoạt theo nhu cầu tài xế:</strong> Chủ động bật tắt chế độ chỉ nhận 1 chuyến 1 lần, độ trễ phản hồi và thêm không giới hạn tuyến ruột.',
-      speech: 'Chế độ chỉ nhận 1 chuyến 1 lần đã sẵn sàng. Hệ thống sẽ tự động tạm dừng sau khi bạn chốt được chuyến phù hợp.'
+  let currentPosterIdx = 0;
+  function showPosterLightbox(idx) {
+    currentPosterIdx = (idx + POSTER_SOURCES.length) % POSTER_SOURCES.length;
+    const item = POSTER_SOURCES[currentPosterIdx];
+    if (posterLbImg && item) {
+      posterLbImg.src = item.src;
+      posterLbImg.alt = item.alt;
     }
-  };
-
-  let currentSpeechText = IOS_PRESETS['canh-lich'].speech;
-  const iosPresetBtns = document.querySelectorAll('.ios-preset-btn');
-  const iosRealShots = document.querySelectorAll('.ios-real-shot');
-  const iosScreenCaption = document.getElementById('ios-screen-caption');
-  const dynamicIsland = document.getElementById('dynamic-island');
-  const btnVoicePreview = document.getElementById('btn-voice-preview');
-  const iosVoiceStatus = document.getElementById('ios-voice-status');
-
-  // Preload all 4 real iOS screenshots so tab switching is instant
-  iosRealShots.forEach(img => {
-    if (img.getAttribute('src')) {
-      const pre = new Image();
-      pre.src = img.getAttribute('src');
-    }
-  });
-
-  function activateIosScreen(key) {
-    const preset = IOS_PRESETS[key];
-    if (!preset) return;
-
-    iosPresetBtns.forEach(b => b.classList.toggle('active', b.dataset.iosPreset === key));
-    iosRealShots.forEach(img => img.classList.toggle('active', img.dataset.iosScreen === key));
-
-    if (iosScreenCaption) iosScreenCaption.innerHTML = preset.caption;
-    currentSpeechText = preset.speech;
-
-    if (dynamicIsland) {
-      dynamicIsland.classList.add('island-ping');
-      setTimeout(() => dynamicIsland.classList.remove('island-ping'), 420);
+    if (modalPosterZoom) {
+      modalPosterZoom.classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
   }
 
-  iosPresetBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      activateIosScreen(btn.dataset.iosPreset);
+  posterItems.forEach(fig => {
+    fig.addEventListener('click', () => {
+      showPosterLightbox(Number(fig.dataset.posterIdx || 0));
+    });
+    fig.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        showPosterLightbox(Number(fig.dataset.posterIdx || 0));
+      }
     });
   });
 
-  // Also allow clicking directly on the iPhone screen to cycle through the 4 real screenshots
-  const iphoneScreenReal = document.querySelector('.iphone-screen-real');
-  const screenKeys = Object.keys(IOS_PRESETS);
-  if (iphoneScreenReal) {
-    iphoneScreenReal.style.cursor = 'pointer';
-    iphoneScreenReal.title = 'Chạm để chuyển xem màn hình tiếp theo';
-    iphoneScreenReal.addEventListener('click', () => {
-      const activeBtn = document.querySelector('.ios-preset-btn.active');
-      const curIdx = activeBtn ? screenKeys.indexOf(activeBtn.dataset.iosPreset) : 0;
-      const nextKey = screenKeys[(curIdx + 1) % screenKeys.length];
-      activateIosScreen(nextKey);
+  if (posterLbPrev) {
+    posterLbPrev.addEventListener('click', e => {
+      e.stopPropagation();
+      showPosterLightbox(currentPosterIdx - 1);
     });
   }
-
-  if (btnVoicePreview) {
-    btnVoicePreview.addEventListener('click', () => {
-      if (iosVoiceStatus) {
-        iosVoiceStatus.textContent = 'Đang đọc mẫu lịch tiếng Việt...';
-      }
-
-      const resetVoiceUI = () => {
-        if (iosVoiceStatus) {
-          iosVoiceStatus.textContent = 'Nghe thử giọng đọc lịch';
-        }
-      };
-
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(currentSpeechText);
-          utter.lang = 'vi-VN';
-          utter.rate = 1.05;
-          utter.onend = resetVoiceUI;
-          utter.onerror = resetVoiceUI;
-          window.speechSynthesis.speak(utter);
-          setTimeout(resetVoiceUI, 6500);
-          return;
-        } catch {
-          // Fallback to visual feedback
-        }
-      }
-      setTimeout(resetVoiceUI, 2600);
+  if (posterLbNext) {
+    posterLbNext.addEventListener('click', e => {
+      e.stopPropagation();
+      showPosterLightbox(currentPosterIdx + 1);
     });
   }
 
@@ -540,7 +483,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function closeAllModals() {
-    [modalRegister, modalDemo].forEach(m => m && m.classList.remove('open'));
+    [modalRegister, modalDemo, modalPosterZoom].forEach(m => m && m.classList.remove('open'));
     document.body.style.overflow = '';
   }
 
@@ -566,7 +509,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', closeAllModals);
   });
 
-  [modalRegister, modalDemo].forEach(backdrop => {
+  [modalRegister, modalDemo, modalPosterZoom].forEach(backdrop => {
     if (!backdrop) return;
     backdrop.addEventListener('click', e => {
       if (e.target === backdrop) closeAllModals();
@@ -575,6 +518,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') closeAllModals();
+    if (modalPosterZoom && modalPosterZoom.classList.contains('open')) {
+      if (e.key === 'ArrowLeft') showPosterLightbox(currentPosterIdx - 1);
+      if (e.key === 'ArrowRight') showPosterLightbox(currentPosterIdx + 1);
+    }
   });
 
   const demoToRegisterBtn = document.getElementById('demo-to-register-btn');
