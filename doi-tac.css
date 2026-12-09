@@ -414,15 +414,14 @@ ul { list-style: none; }
 .brand-mark {
   width: 42px;
   height: 42px;
-  border-radius: 11px;
-  object-fit: cover;
-  border: 1px solid rgba(225, 29, 72, 0.28);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
-  transition: transform 0.3s var(--ease-out-expo);
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(15, 23, 42, 0.2));
+  transition: transform 0.3s var(--ease-out-expo), filter 0.3s var(--ease-out-expo);
 }
 
 .brand:hover .brand-mark {
   transform: scale(1.06) rotate(-3deg);
+  filter: drop-shadow(0 4px 12px rgba(225, 29, 72, 0.4));
 }
 
 .brand-text {
@@ -1096,7 +1095,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .ai-ws-brand img {
   width: 26px;
   height: 26px;
-  border-radius: 7px;
+  object-fit: contain;
 }
 
 .room-switcher {
@@ -1659,7 +1658,7 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 .ios-app-title img {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
+  object-fit: contain;
 }
 
 .ios-app-title strong { display: block; font-size: 13px; color: #FFFFFF; }

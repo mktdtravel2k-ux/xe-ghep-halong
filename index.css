@@ -327,17 +327,14 @@ img {
 .brand-logo-mark {
     height: 46px;
     width: 46px;
-    object-fit: cover;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+    object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
     transition: var(--transition-normal);
 }
 
 .brand-lockup:hover .brand-logo-mark {
     transform: scale(1.06) rotate(-2deg);
-    border-color: rgba(225, 29, 72, 0.65);
-    box-shadow: 0 0 18px rgba(225, 29, 72, 0.4);
+    filter: drop-shadow(0 0 14px rgba(225, 29, 72, 0.55));
 }
 
 .brand-wordmark {
@@ -847,8 +844,8 @@ img {
 .bridge-icon-wrap img {
     width: 44px;
     height: 44px;
-    border-radius: 11px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    object-fit: contain;
+    filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
 }
 
 .bridge-live-dot {
@@ -2062,8 +2059,8 @@ img {
 .tech-trust-icon {
     width: 28px;
     height: 28px;
-    border-radius: 7px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
+    object-fit: contain;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
     flex-shrink: 0;
 }
 
