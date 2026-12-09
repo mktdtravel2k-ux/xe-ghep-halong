@@ -99,7 +99,7 @@ html[data-theme="dark"] {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 128px;
 }
 
 body {
@@ -325,8 +325,83 @@ ul { list-style: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 72px;
-  gap: 16px;
+  height: 66px;
+  gap: 12px;
+}
+
+/* Always-Visible Dual Audience Switcher Bar on /doi-tac */
+.tech-audience-bar {
+  border-top: 1px solid var(--line);
+  background: var(--surface-subtle);
+  padding: 7px 0;
+}
+
+.tech-audience-inner {
+  display: flex;
+  justify-content: center;
+}
+
+.tech-audience-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  max-width: 620px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-xs);
+}
+
+.tech-aud-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  transition: all 0.22s var(--ease-out-expo);
+  white-space: nowrap;
+}
+
+.tech-aud-tab em {
+  font-style: normal;
+  font-weight: 500;
+  opacity: 0.88;
+  font-size: 12px;
+}
+
+.tech-aud-tab.active {
+  background: linear-gradient(135deg, var(--crimson), #BE123C);
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.28);
+}
+
+.tech-aud-tab.passenger-dest {
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-strong);
+}
+
+.tech-aud-tab.passenger-dest:hover {
+  border-color: var(--crimson);
+  color: var(--crimson);
+  background: var(--crimson-soft);
+}
+
+.aud-booking-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid var(--emerald-border);
 }
 
 .brand {
@@ -2052,6 +2127,56 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   transform: translateY(-2px);
 }
 
+/* Passenger Cross-Navigation Return Card */
+.passenger-return-banner {
+  margin-top: 22px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.pr-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pr-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  border: 1px solid var(--crimson-border);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.pr-left span {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--crimson);
+  margin-bottom: 3px;
+}
+
+.pr-left strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 750;
+  color: var(--ink);
+}
+
 /* ==========================================================================
    FOOTER & FLOATING WIDGETS
    ========================================================================== */
@@ -2364,7 +2489,8 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
 }
 
 @media (max-width: 768px) {
-  .hero-section { padding: 48px 0 42px; }
+  .hero-section { padding: 42px 0 40px; }
+  .aud-sub-hide { display: none; }
   .hero-tracks { grid-template-columns: 1fr; }
   .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento-span-6 { grid-column: span 12; }
@@ -2373,10 +2499,18 @@ html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
   .demo-step-grid { grid-template-columns: 1fr; }
   .cta-banner-card { padding: 32px 24px; }
   .header-cta-desktop { display: none; }
+  .passenger-return-banner { padding: 20px; }
+  .passenger-return-banner .btn { width: 100%; }
 }
 
 @media (max-width: 520px) {
-  .container { padding: 0 16px; }
+  .container { padding: 0 14px; }
+  .header-inner { height: 58px; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 9px; }
+  .brand-name { font-size: 16.5px; }
+  .brand-sub { font-size: 9.5px; }
+  .tech-aud-tab { padding: 7px 8px; font-size: 12px; gap: 5px; }
+  .aud-booking-pill { font-size: 9.5px; padding: 2px 5px; }
   .track-card, .bento-card { padding: 20px 18px; }
   .debt-visual { flex-direction: column; text-align: center; }
   .debt-legend { width: 100%; }
