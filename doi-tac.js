@@ -372,41 +372,33 @@ document.addEventListener('DOMContentLoaded', () => {
     calcTier.addEventListener('change', updateCalcOutput);
   }
 
-  // 8. PRODUCT 02: 6-POSTER APP STORE GALLERY SCROLL & LIGHTBOX ZOOM
+  // 8. PRODUCT 02: 6-POSTER VECTOR APP STORE GALLERY SCROLL & LIGHTBOX ZOOM
   const posterTrack = document.getElementById('appstore-poster-track');
   const asPrevBtn = document.getElementById('as-prev-btn');
   const asNextBtn = document.getElementById('as-next-btn');
-  const posterItems = document.querySelectorAll('.as-poster-item');
+  const posterItems = Array.from(document.querySelectorAll('.as-poster-item'));
   const modalPosterZoom = document.getElementById('modal-poster-zoom');
-  const posterLbImg = document.getElementById('poster-lb-img');
+  const posterLbStage = document.getElementById('poster-lb-stage');
   const posterLbPrev = document.getElementById('poster-lb-prev');
   const posterLbNext = document.getElementById('poster-lb-next');
 
-  const POSTER_SOURCES = [
-    { src: 'assets/poster-1-toc-do-5ms.jpg?v=20261209v8', alt: 'AutoBổ - Bổ lịch chỉ 0,005 giây (Chỉ 5 ms)' },
-    { src: 'assets/poster-2-canh-lich.jpg?v=20261209v8', alt: 'AutoBổ - Bắt lịch mới nhận 1 chạm' },
-    { src: 'assets/poster-3-chon-nhom.jpg?v=20261209v8', alt: 'AutoBổ - Chọn đúng nhóm cần canh' },
-    { src: 'assets/poster-4-loc-tuyen.jpg?v=20261209v8', alt: 'AutoBổ - Lọc chuẩn tuyến đúng điểm đón' },
-    { src: 'assets/poster-5-mot-keo.jpg?v=20261209v8', alt: 'AutoBổ - Chốt 1 kèo tự động dừng' },
-    { src: 'assets/poster-6-giong-doc.jpg?v=20261209v8', alt: 'AutoBổ - Đọc lịch lớn rảnh tay lái xe' }
-  ];
-
   if (posterTrack && asPrevBtn && asNextBtn) {
     asPrevBtn.addEventListener('click', () => {
-      posterTrack.scrollBy({ left: -290, behavior: 'smooth' });
+      posterTrack.scrollBy({ left: -304, behavior: 'smooth' });
     });
     asNextBtn.addEventListener('click', () => {
-      posterTrack.scrollBy({ left: 290, behavior: 'smooth' });
+      posterTrack.scrollBy({ left: 304, behavior: 'smooth' });
     });
   }
 
   let currentPosterIdx = 0;
   function showPosterLightbox(idx) {
-    currentPosterIdx = (idx + POSTER_SOURCES.length) % POSTER_SOURCES.length;
-    const item = POSTER_SOURCES[currentPosterIdx];
-    if (posterLbImg && item) {
-      posterLbImg.src = item.src;
-      posterLbImg.alt = item.alt;
+    if (!posterItems.length || !posterLbStage) return;
+    currentPosterIdx = (idx + posterItems.length) % posterItems.length;
+    const cardEl = posterItems[currentPosterIdx].querySelector('.vposter-card');
+    if (cardEl) {
+      posterLbStage.innerHTML = '';
+      posterLbStage.appendChild(cardEl.cloneNode(true));
     }
     if (modalPosterZoom) {
       modalPosterZoom.classList.add('open');
@@ -460,9 +452,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (proPriceUnit) proPriceUnit.textContent = '/ tháng (Gói Quý)';
         if (proPriceNote) proPriceNote.textContent = 'Thanh toán 3 tháng 717.000đ (tiết kiệm 180.000đ) — chỉ ~8.000đ/ngày vận hành.';
       } else {
-        if (proPriceAmount) proPriceAmount.textContent = '299.000đ';
+        if (proPriceAmount) proPriceAmount.textContent = '190.000đ';
         if (proPriceUnit) proPriceUnit.textContent = '/ tháng';
-        if (proPriceNote) proPriceNote.textContent = 'Chỉ tương đương ~10.000đ/ngày — không ràng buộc hợp đồng dài hạn, gia hạn linh hoạt.';
+        if (proPriceNote) proPriceNote.textContent = 'Chỉ tương đương ~6.300đ/ngày — chủ động có lịch đẹp đi làm đều đặn, hoàn vốn ngay từ cuốc xe đầu tiên.';
       }
     });
   });
