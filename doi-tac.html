@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem('hc-tech.theme');
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <title>HaLong Connect Tech — Hệ Sinh Thái Công Nghệ Dành Cho Chủ Sàn &amp; Tài Xế</title>
+  <meta name="description" content="Hệ sinh thái công nghệ vận tải HaLong Connect: Phần mềm Kế Toán AI đối soát điểm chuyến 24/7 cho Chủ sàn và Trợ lý Lọc & Nhận Lịch Thông Minh trên iPhone (< 15ms, đọc giọng nói rảnh tay) cho Tài xế dịch vụ.">
+  <link rel="canonical" href="https://halongconnect.com/doi-tac">
+  <link rel="icon" type="image/png" href="assets/hc.png">
+  <link rel="apple-touch-icon" href="assets/hc.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://halongconnect.com/doi-tac">
+  <meta property="og:title" content="HaLong Connect Tech — Giải Pháp Kế Toán AI & Trợ Lý Lịch Chuyến iOS">
+  <meta property="og:description" content="Chuẩn hóa vận hành sàn xe với Kế Toán AI 24/7 và nâng tầm hiệu suất tài xế dịch vụ cùng Trợ lý Lọc & Nhận Lịch Thông Minh trên iPhone.">
+  <meta property="og:image" content="https://halongconnect.com/assets/banner.png">
+
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="doi-tac.css">
+</head>
+<body>
+
+  <!-- Top Scroll Laser Progress Bar -->
+  <div class="tech-progress-track" aria-hidden="true">
+    <div class="tech-progress-bar" id="tech-progress-bar"></div>
+  </div>
+
+  <!-- Sticky SaaS Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="assets/hc.png" alt="HaLong Connect Tech" class="brand-mark">
+        <div class="brand-text">
+          <strong class="brand-name">HaLong<span>Connect</span></strong>
+          <small class="brand-sub">Tech Ecosystem</small>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng hệ sinh thái">
+        <a href="#ke-toan-ai">Kế Toán AI (Chủ sàn)</a>
+        <a href="#tro-ly-iphone">Trợ lý iPhone (Tài xế)</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#cau-hoi">Giải đáp</a>
+        <a href="/" class="nav-back-booking"><i class="fa-solid fa-car-side"></i> Trang Đặt Xe Khách Lẻ</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Chuyển giao diện Sáng hoặc Tối">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.7 13a8.8 8.8 0 0 1-9.8-9.7A8.9 8.9 0 1 0 20.7 13Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+          <span id="theme-label">Giao diện Tối</span>
+        </button>
+
+        <button type="button" class="btn btn-crimson btn-sm btn-shimmer header-cta-desktop" data-open-modal="register" data-preset="ke-toan-ai">
+          <span>Liên hệ triển khai</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Mở menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-links">
+        <a href="#ke-toan-ai" class="mobile-drawer-link"><span>01 · Kế Toán AI (Chủ sàn)</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#tro-ly-iphone" class="mobile-drawer-link"><span>02 · Trợ lý iPhone (Tài xế)</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#bang-gia" class="mobile-drawer-link"><span>Bảng giá gói tháng &amp; mở Room</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="#cau-hoi" class="mobile-drawer-link"><span>Câu hỏi thường gặp</span> <i class="fa-solid fa-chevron-right"></i></a>
+        <a href="/" class="mobile-drawer-link"><span>← Về trang Đặt xe Hà Nội ⇄ Hạ Long</span> <i class="fa-solid fa-car-side"></i></a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-section">
+    <div class="hero-grid-mesh" aria-hidden="true"></div>
+    <div class="tech-aurora tech-aurora-a" aria-hidden="true"></div>
+    <div class="tech-aurora tech-aurora-b" aria-hidden="true"></div>
+
+    <!-- Signature Kế Toán AI Ribbon Vector with Animated Laser Beam -->
+    <svg class="hc-ribbon-bg" aria-hidden="true" viewBox="0 0 1000 220" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hc-rib-a" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f01442" stop-opacity="0"/>
+          <stop offset="0.45" stop-color="#e11d48" stop-opacity="0.07"/>
+          <stop offset="1" stop-color="#e11d48" stop-opacity="0.18"/>
+        </linearGradient>
+        <linearGradient id="hc-rib-stroke" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f01442" stop-opacity="0"/>
+          <stop offset="0.5" stop-color="#e11d48" stop-opacity="0.32"/>
+          <stop offset="1" stop-color="#be123c" stop-opacity="0.5"/>
+        </linearGradient>
+      </defs>
+      <path d="M 260 220 C 460 205 610 55 810 34 C 900 25 955 38 1000 20 L 1000 220 Z" fill="url(#hc-rib-a)"/>
+      <path d="M 230 216 C 445 198 595 48 805 28 C 898 18 955 32 1000 14" fill="none" stroke="url(#hc-rib-stroke)" stroke-width="1.6"/>
+      <path class="ribbon-laser-beam" d="M 230 216 C 445 198 595 48 805 28 C 898 18 955 32 1000 14" fill="none" stroke="#FB3762" stroke-width="2.4"/>
+      <path d="M 390 220 C 575 200 705 92 870 64 C 935 53 972 58 1000 46" fill="none" stroke="url(#hc-rib-stroke)" stroke-width="1" opacity="0.65"/>
+    </svg>
+
+    <div class="container">
+      <div class="hero-top">
+        <div class="eyebrow-pill hero-anim-1">
+          <span class="eyebrow-dot"></span>
+          <span>HaLong Connect Tech · Hệ Sinh Thái Công Nghệ Nhà Xe</span>
+        </div>
+        <h1 class="hero-title hero-anim-2">
+          Chuẩn hóa điều hành sàn xe.<br>
+          <em>Tối ưu hiệu suất từng chuyến đi.</em>
+        </h1>
+        <p class="hero-lead hero-anim-3">
+          Nền tảng công nghệ chuyên biệt được đúc kết từ thực tiễn vận tải tuyến Hà Nội ⇄ Quảng Ninh — mang đến sự minh bạch tuyệt đối cho <strong>Chủ sàn điều hành</strong> và trải nghiệm nhận lịch an toàn, chuẩn xác cho <strong>Tài xế dịch vụ</strong>.
+        </p>
+      </div>
+
+      <!-- 2 Flagship Product Tracks -->
+      <div class="hero-tracks hero-anim-4">
+        <!-- Track 1: Chủ Sàn -->
+        <article class="track-card bento-spotlight">
+          <div>
+            <div class="track-head">
+              <span class="track-role"><i class="fa-solid fa-building-shield"></i> Dành cho Chủ nhóm / Điều hành sàn</span>
+              <div class="track-icon"><i class="fa-solid fa-chart-pie"></i></div>
+            </div>
+            <h2>HaLong Connect · Kế Toán AI</h2>
+            <p>Tự động đọc hội thoại chốt chuyến 24/7, tính điểm PASS theo barem riêng từng room và quản lý sổ cái công nợ minh bạch không cần cộng sổ tay.</p>
+            <div class="track-highlights">
+              <span class="track-chip"><i class="fa-solid fa-circle-check"></i> Đọc lịch chốt 24/7</span>
+              <span class="track-chip"><i class="fa-solid fa-circle-check"></i> Barem riêng từng Room</span>
+              <span class="track-chip"><i class="fa-solid fa-circle-check"></i> Sổ cái công nợ chuẩn xác</span>
+            </div>
+          </div>
+          <div class="track-actions">
+            <a href="#ke-toan-ai" class="btn btn-crimson btn-shimmer">
+              <span>Khám phá Kế Toán AI</span>
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+            <button type="button" class="btn btn-surface" data-open-modal="demo">
+              <i class="fa-solid fa-desktop"></i>
+              <span>Xem Demo</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Track 2: Tài Xế Dịch Vụ -->
+        <article class="track-card bento-spotlight">
+          <div>
+            <div class="track-head">
+              <span class="track-role"><i class="fa-brands fa-apple"></i> Dành cho Tài xế dịch vụ trên iOS</span>
+              <div class="track-icon"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            </div>
+            <h2>Trợ lý Lọc &amp; Nhận Lịch Thông Minh trên iPhone</h2>
+            <p>Chọn lọc đúng tuyến, đúng khung giờ và đúng mức cước kỳ vọng ở tốc độ cấp phần nghìn giây, kết hợp đọc lịch bằng giọng nói rảnh tay khi lái xe.</p>
+            <div class="track-highlights">
+              <span class="track-chip tabular"><i class="fa-solid fa-bolt"></i> Tốc độ lọc &lt; 15ms</span>
+              <span class="track-chip"><i class="fa-solid fa-volume-high"></i> Đọc lịch giọng nói</span>
+              <span class="track-chip"><i class="fa-brands fa-apple"></i> Dùng thử miễn phí iOS</span>
+            </div>
+          </div>
+          <div class="track-actions">
+            <a href="#tro-ly-iphone" class="btn btn-crimson btn-shimmer">
+              <span>Khám phá Trợ lý iPhone</span>
+              <i class="fa-solid fa-arrow-down"></i>
+            </a>
+            <button type="button" class="btn btn-surface" data-open-modal="register" data-preset="ios-trial">
+              <i class="fa-brands fa-apple"></i>
+              <span>Dùng thử miễn phí</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Trust Metrics Strip -->
+      <div class="metrics-strip tabular hero-anim-5">
+        <div class="metric-tile bento-spotlight">
+          <strong>24/7<span> · AI</span></strong>
+          <small>Tự động đọc &amp; ghi nhận lịch chốt liên tục</small>
+        </div>
+        <div class="metric-tile bento-spotlight">
+          <strong>&lt; 15<span>ms</span></strong>
+          <small>Phân tích tiêu chí tuyến, khung giờ &amp; giá cước</small>
+        </div>
+        <div class="metric-tile bento-spotlight">
+          <strong>±0,25<span>đ</span></strong>
+          <small>Độ chính xác barem điểm PASS theo từng Room</small>
+        </div>
+        <div class="metric-tile bento-spotlight">
+          <strong>100<span>%</span></strong>
+          <small>Đối soát minh bạch &amp; tôn trọng quyền riêng tư</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PRODUCT 01: HALONG CONNECT · KẾ TOÁN AI (CHỦ NHÓM / ĐIỀU HÀNH SÀN XE)
+       ======================================================================== -->
+  <section id="ke-toan-ai" class="product-section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div class="eyebrow-pill">
+          <span class="eyebrow-dot"></span>
+          <span>Sản phẩm 01 · Dành cho Chủ nhóm &amp; Điều hành sàn xe</span>
+        </div>
+        <h2>HaLong Connect · <span>Kế Toán AI</span></h2>
+        <p>
+          Giải phóng ban điều hành khỏi gánh nặng tổng hợp tin nhắn thủ công cuối ngày. Kế Toán AI tự động đọc hiểu ngữ cảnh hội thoại chốt chuyến 24/7, đối chiếu barem điểm riêng của từng room và cập nhật bảng cân đối công nợ tức thì.
+        </p>
+      </div>
+
+      <!-- Animated 3-Step AI Pipeline Visual Flow -->
+      <div class="ai-pipeline-bar" data-reveal data-delay="60">
+        <div class="pipeline-node">
+          <span class="pipeline-step-num">01</span>
+          <div>
+            <strong>Hội thoại chốt lịch tự nhiên</strong>
+            <small>Không ép cú pháp gõ cứng nhắc</small>
+          </div>
+        </div>
+        <div class="pipeline-connector" aria-hidden="true"><span class="pipeline-packet"></span></div>
+        <div class="pipeline-node active-node">
+          <span class="pipeline-step-num">02</span>
+          <div>
+            <strong>Engine AI &amp; Barem Room</strong>
+            <small>Định tuyến &amp; bóc tách giá &lt; 15ms</small>
+          </div>
+        </div>
+        <div class="pipeline-connector" aria-hidden="true"><span class="pipeline-packet delay-half"></span></div>
+        <div class="pipeline-node">
+          <span class="pipeline-step-num">03</span>
+          <div>
+            <strong>Sổ cái Điểm &amp; Công nợ 24/7</strong>
+            <small>Cân đối minh bạch, xuất báo cáo 1 chạm</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-grid-12">
+        <!-- Bento 1 (8 cols): Interactive Live Accounting Workspace Preview -->
+        <article class="bento-card bento-span-8 bento-spotlight" data-reveal data-delay="0">
+          <div class="bento-card-header">
+            <div>
+              <h3>Không gian đối soát hội thoại trực tiếp 24/7</h3>
+              <p class="bento-desc">Bấm chuyển Room hoặc nhấn <strong>"Mô phỏng chốt chuyến mới"</strong> để xem AI tự động ghi sổ thời gian thực.</p>
+            </div>
+            <button type="button" class="btn-simulate-trip" id="btn-simulate-trip" title="Mô phỏng có một chuyến xe mới vừa chốt trong Room">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Mô phỏng chốt chuyến mới</span>
+            </button>
+          </div>
+
+          <div class="ai-workspace-shell tabular">
+            <div class="ai-ws-topbar">
+              <div class="ai-ws-brand">
+                <img src="assets/hc.png" alt="HC">
+                <span>Kế Toán AI · Sổ Cái Chốt Chuyến</span>
+              </div>
+              <div class="room-switcher" role="tablist" aria-label="Chọn Room mẫu">
+                <button type="button" class="room-tab active" data-room="limited">Room LIMITED</button>
+                <button type="button" class="room-tab" data-room="vip">Quảng Ninh VIP 1-1</button>
+                <button type="button" class="room-tab" data-room="luxury">Quảng Ninh Luxury</button>
+              </div>
+              <span class="ws-status-pill"><span class="ws-status-dot"></span> Đồng bộ thời gian thực</span>
+            </div>
+
+            <div class="ai-ws-kpis">
+              <div class="ws-kpi" id="kpi-card-trips">
+                <small>Chuyến chốt hôm nay</small>
+                <strong id="ws-kpi-trips">148 chuyến</strong>
+              </div>
+              <div class="ws-kpi" id="kpi-card-points">
+                <small>Điểm PASS luân chuyển</small>
+                <strong class="text-crimson" id="ws-kpi-points">116,50 đ</strong>
+              </div>
+              <div class="ws-kpi">
+                <small>Tỷ lệ khớp barem chuẩn</small>
+                <strong class="text-emerald" id="ws-kpi-rate">98,6%</strong>
+              </div>
+              <div class="ws-kpi">
+                <small>Ngoại tuyến chờ duyệt</small>
+                <strong id="ws-kpi-review">02 lịch</strong>
+              </div>
+            </div>
+
+            <div class="ai-ws-table-wrap">
+              <table class="ai-ws-table">
+                <thead>
+                  <tr>
+                    <th>Giờ chốt</th>
+                    <th>Nội dung lịch &amp; Tuyến nhận diện</th>
+                    <th>Điểm PASS</th>
+                    <th>Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="ws-ledger-body">
+                  <tr>
+                    <td>14:22</td>
+                    <td>
+                      <span class="msg-excerpt">Bao 5c Khuất Duy Tiến → Bãi Cháy 15h · 1.100k</span>
+                      <span class="msg-sub">Hạ Long ↔ Hà Nội · Giao: Tuấn Hùng ➔ Nhận: Minh Đức</span>
+                    </td>
+                    <td><span class="point-badge">±2,00 đ</span></td>
+                    <td><span class="status-chip done">● Đã chốt</span></td>
+                  </tr>
+                  <tr>
+                    <td>14:18</td>
+                    <td>
+                      <span class="msg-excerpt">Ghép 1 khách Giếng Đáy đi Cầu Giấy · 450k</span>
+                      <span class="msg-sub">Hạ Long ↔ Hà Nội · Giao: Hoàng Nam ➔ Nhận: Quốc Bảo</span>
+                    </td>
+                    <td><span class="point-badge">±0,50 đ</span></td>
+                    <td><span class="status-chip done">● Đã chốt</span></td>
+                  </tr>
+                  <tr>
+                    <td>14:09</td>
+                    <td>
+                      <span class="msg-excerpt">Bao xe 7 chỗ Nội Bài về Tuần Châu · 1.200k</span>
+                      <span class="msg-sub">Hạ Long ↔ Hà Nội · Giao: Thành Công ➔ Nhận: Văn Hải</span>
+                    </td>
+                    <td><span class="point-badge">±2,00 đ</span></td>
+                    <td><span class="status-chip done">● Đã chốt</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 2 (4 cols): Interactive Custom Barem Calculator -->
+        <article class="bento-card bento-span-4 bento-spotlight" data-reveal data-delay="120">
+          <div class="bento-card-header">
+            <div>
+              <h3>Barem điểm riêng từng Room</h3>
+              <p class="bento-desc">Thử nghiệm cách AI tính điểm PASS chuẩn xác đến từng bước 0,25 điểm.</p>
+            </div>
+            <div class="bento-icon"><i class="fa-solid fa-sliders"></i></div>
+          </div>
+
+          <div class="barem-calc tabular">
+            <div class="calc-field">
+              <label for="calc-route">Tuyến vận hành</label>
+              <select id="calc-route">
+                <option value="hl-hn" selected>Hạ Long ↔ Hà Nội</option>
+                <option value="hl-hp">Hạ Long ↔ Hải Phòng</option>
+                <option value="cp-nb">Cẩm Phả ↔ Hà Nội – Nội Bài</option>
+                <option value="goods">Gửi hàng hóa / Ngoại tuyến</option>
+              </select>
+            </div>
+
+            <div class="calc-field">
+              <label for="calc-tier">Hình thức &amp; Mức cước</label>
+              <select id="calc-tier">
+                <option value="0">Ghép 1 ghế tiêu chuẩn · 450.000đ</option>
+                <option value="1">Ghép 2 ghế đồng hành · 800.000đ</option>
+                <option value="2" selected>Bao xe riêng 5 chỗ · 1.100.000đ</option>
+                <option value="3">Bao xe riêng 7 chỗ · 1.200.000đ</option>
+              </select>
+            </div>
+
+            <div class="calc-result-box" id="calc-result-box">
+              <div class="calc-result-top">
+                <span>Điểm đối soát tự động:</span>
+                <strong id="calc-output">+2,00 / −2,00 đ</strong>
+              </div>
+              <p class="calc-result-note" id="calc-note">
+                Áp dụng khung Bao xe 5 chỗ tuyến Hạ Long ↔ Hà Nội. Cộng người giao lịch, cân đối người nhận lịch tức thì.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 3 (6 cols): Debt & Transparent Reconciliation -->
+        <article class="bento-card bento-span-6 bento-spotlight" data-reveal data-delay="160">
+          <div class="bento-card-header">
+            <div>
+              <h3>Quản lý công nợ &amp; đối soát không cần sổ tay</h3>
+              <p class="bento-desc">Theo dõi số dư điểm âm/dương của từng thành viên theo kỳ, tự động tổng hợp báo cáo thanh toán rõ ràng đến từng chuyến gốc.</p>
+            </div>
+            <div class="bento-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          </div>
+
+          <div class="debt-visual tabular">
+            <div class="donut-ring">
+              <div class="donut-inner">
+                <strong>94%</strong>
+                <small>Tất toán</small>
+              </div>
+            </div>
+            <div class="debt-legend">
+              <div class="debt-row">
+                <span>Thành viên cân bằng &amp; dư điểm</span>
+                <strong style="color: var(--emerald);">82 tài xế</strong>
+              </div>
+              <div class="debt-row">
+                <span>Đang trong hạn đối soát 24h</span>
+                <strong>14 tài xế</strong>
+              </div>
+              <div class="debt-row">
+                <span>Xuất báo cáo tổng kết thành viên</span>
+                <strong style="color: var(--crimson);">1 chạm PDF/Excel</strong>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento 4 (6 cols): Multi-room Governance & Human-in-the-loop -->
+        <article class="bento-card bento-span-6 bento-spotlight" data-reveal data-delay="240">
+          <div class="bento-card-header">
+            <div>
+              <h3>Phân quyền Chủ hệ thống &amp; Kế toán viên chuyên nghiệp</h3>
+              <p class="bento-desc">Quản trị đồng thời nhiều nhóm điều hành trên một giao diện tập trung với hộp thư xét duyệt thông minh.</p>
+            </div>
+            <div class="bento-icon"><i class="fa-solid fa-user-check"></i></div>
+          </div>
+
+          <ul class="feature-checklist">
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span><strong>Hộp thư xét duyệt ngoại tuyến:</strong> Tự động tách riêng các ca hủy chuyến, đổi giá hoặc địa danh mới để kế toán xác nhận minh bạch.</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span><strong>Ghi nhớ mẫu câu theo Room:</strong> Học từ vựng viết tắt địa phương đặc thù của từng sàn xe mà không làm sai lệch quy chế điểm.</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-circle-check"></i>
+              <span><strong>Nhật ký kiểm toán đầy đủ:</strong> Lưu vết toàn bộ lịch sử chỉnh sửa điểm và đăng nhập, loại bỏ hoàn toàn tranh chấp nội bộ.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Product 01 CTA Bar -->
+      <div class="product-cta-bar bento-spotlight" data-reveal>
+        <div class="product-cta-text">
+          <strong>Sẵn sàng nâng cấp phòng điều hành của bạn lên Kế Toán AI?</strong>
+          <span>Trải nghiệm bản Demo trực quan hoặc nhận tư vấn cấu hình barem điểm riêng cho Room của bạn.</span>
+        </div>
+        <div class="product-cta-buttons">
+          <button type="button" class="btn btn-surface btn-lg" data-open-modal="demo">
+            <i class="fa-solid fa-play"></i>
+            <span>Xem Demo Kế Toán AI</span>
+          </button>
+          <button type="button" class="btn btn-crimson btn-lg btn-shimmer" data-open-modal="register" data-preset="ke-toan-ai">
+            <i class="fa-solid fa-comments"></i>
+            <span>Liên hệ mở Room</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PRODUCT 02: TRỢ LÝ LỌC & NHẬN LỊCH THÔNG MINH TRÊN iPHONE (TÀI XẾ)
+       ======================================================================== -->
+  <section id="tro-ly-iphone" class="product-section alt-bg">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <div class="eyebrow-pill">
+          <span class="eyebrow-dot"></span>
+          <span>Sản phẩm 02 · Dành cho Tài xế dịch vụ trên iOS</span>
+        </div>
+        <h2>Trợ lý Lọc &amp; Nhận Lịch Thông Minh <span>trên iPhone</span></h2>
+        <p>
+          Trợ lý cá nhân tinh gọn dành cho tài xế chạy chuyên tuyến trên hệ điều hành iOS. Chủ động sàng lọc lịch chuyến đúng lộ trình, đúng khung giờ trống và đúng mức cước mong muốn với tốc độ cấp phần nghìn giây — hỗ trợ đọc lịch bằng giọng nói để giữ vững tay lái an toàn.
+        </p>
+      </div>
+
+      <div class="bento-grid-12">
+        <!-- Left 5 Cols: Interactive 3D iPhone Pro Mockup -->
+        <article class="bento-card bento-span-5 ios-showcase-card bento-spotlight" data-reveal data-delay="0">
+          <div class="ios-preset-bar" role="tablist" aria-label="Chọn kịch bản lọc lịch trên iPhone">
+            <button type="button" class="ios-preset-btn active" data-ios-preset="hn-hl">Hà Nội ⇄ Hạ Long</button>
+            <button type="button" class="ios-preset-btn" data-ios-preset="noibai">Chuyên Sân bay Nội Bài</button>
+            <button type="button" class="ios-preset-btn" data-ios-preset="vip7">Bao xe 7 chỗ Gia đình</button>
+          </div>
+
+          <div class="iphone-3d-stage" id="iphone-3d-stage">
+            <div class="iphone-ambient-halo" aria-hidden="true"></div>
+            <div class="iphone-mockup" id="iphone-mockup" aria-label="Mô phỏng giao diện Trợ lý iPhone HaLong Connect">
+              <div class="iphone-glare" aria-hidden="true"></div>
+              <div class="iphone-screen tabular">
+                <div class="iphone-statusbar">
+                  <span>09:41</span>
+                  <span>5G · 100%</span>
+                </div>
+
+                <div class="dynamic-island" id="dynamic-island">
+                  <span class="island-live">
+                    <span class="island-live-dot"></span>
+                    <span>Trợ lý Lọc Lịch BẬT</span>
+                  </span>
+                  <div class="voice-wave" id="voice-wave-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+
+                <div class="ios-app-head">
+                  <div class="ios-app-title">
+                    <img src="assets/hc.png" alt="HC iOS">
+                    <div>
+                      <strong>HaLong Connect iOS</strong>
+                      <small>Chế độ Rảnh tay Khi lái xe</small>
+                    </div>
+                  </div>
+                  <span class="ios-latency-tag" id="ios-ms-badge">11.4 ms</span>
+                </div>
+
+                <div class="ios-filter-box">
+                  <div class="ios-filter-row">
+                    <span>Tuyến ưu tiên:</span>
+                    <strong id="ios-filter-route">Hà Nội ⇄ Hạ Long</strong>
+                  </div>
+                  <div class="ios-filter-row">
+                    <span>Khung giờ trống:</span>
+                    <strong id="ios-filter-time">06:00 – 20:30</strong>
+                  </div>
+                  <div class="ios-filter-row">
+                    <span>Ngưỡng cước nhận:</span>
+                    <strong id="ios-filter-fare">≥ 450.000đ / ≥ 1.100.000đ</strong>
+                  </div>
+                </div>
+
+                <div class="ios-match-card" id="ios-match-card">
+                  <div class="ios-match-top">
+                    <span class="ios-match-badge">✓ Khớp 100% tiêu chí</span>
+                    <span class="ios-match-ms" id="ios-match-latency">Phản hồi 11.4ms</span>
+                  </div>
+                  <div class="ios-match-route" id="ios-match-title">
+                    Bao xe 5 chỗ Thanh Xuân → Bãi Cháy
+                  </div>
+                  <div class="ios-match-meta" id="ios-match-detail">
+                    Đón 15:30 hôm nay · Cước 1.100.000đ · Cao tốc 5B
+                  </div>
+
+                  <div class="ios-voice-bar">
+                    <span id="ios-voice-status"><i class="fa-solid fa-volume-high"></i> Đọc lịch qua Bluetooth xe</span>
+                    <button type="button" class="btn-voice-preview" id="btn-voice-preview">
+                      Nghe thử
+                    </button>
+                  </div>
+
+                  <button type="button" class="ios-confirm-pill btn-shimmer" data-open-modal="register" data-preset="ios-trial">
+                    Trải nghiệm trên iPhone của bạn →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right 7 Cols: 4 Crisp Bento Feature Cards -->
+        <div class="bento-span-7">
+          <div class="ios-features-subgrid">
+            <article class="bento-card bento-spotlight" data-reveal data-delay="80">
+              <div class="bento-card-header">
+                <h3>Tốc độ lọc cấp phần nghìn giây</h3>
+                <div class="bento-icon"><i class="fa-solid fa-gauge-high"></i></div>
+              </div>
+              <p class="bento-desc">
+                Bộ máy phân tích ngữ nghĩa nhận diện tức thì điểm đón, điểm trả, chiều di chuyển, số ghế và mức giá phù hợp chỉ trong chưa đầy 15 phần nghìn giây — loại bỏ hoàn toàn tin ngoài lộ trình.
+              </p>
+              <span class="stat-highlight tabular">Độ trễ xử lý &lt; 15ms</span>
+            </article>
+
+            <article class="bento-card bento-spotlight" data-reveal data-delay="160">
+              <div class="bento-card-header">
+                <h3>Đọc lịch bằng giọng nói khi lái xe</h3>
+                <div class="bento-icon"><i class="fa-solid fa-headset"></i></div>
+              </div>
+              <p class="bento-desc">
+                Tự động phát thông báo lịch chuyến khớp tiêu chí bằng giọng đọc tiếng Việt rõ ràng qua hệ thống âm thanh xe hoặc tai nghe Bluetooth, giúp tài xế không cần nhìn màn hình liên tục trên cao tốc.
+              </p>
+              <span class="stat-highlight">An toàn tay lái 100%</span>
+            </article>
+
+            <article class="bento-card bento-spotlight" data-reveal data-delay="240">
+              <div class="bento-card-header">
+                <h3>Bảo mật &amp; riêng tư chuẩn iOS</h3>
+                <div class="bento-icon"><i class="fa-solid fa-shield-halved"></i></div>
+              </div>
+              <p class="bento-desc">
+                Thiết kế tuân thủ chuẩn mực bảo mật riêng tư trên iPhone. Cấu hình bộ lọc cá nhân được bảo vệ an toàn, vận hành mượt mà, mát máy và tiết kiệm pin suốt ngày dài chạy xe.
+              </p>
+              <span class="stat-highlight">Tối ưu riêng cho iPhone</span>
+            </article>
+
+            <article class="bento-card bento-spotlight" data-reveal data-delay="320">
+              <div class="bento-card-header">
+                <h3>Dùng thử miễn phí &amp; hỗ trợ 1-1</h3>
+                <div class="bento-icon"><i class="fa-solid fa-hand-holding-heart"></i></div>
+              </div>
+              <p class="bento-desc">
+                Tài xế được đăng ký trải nghiệm miễn phí trực tiếp trên iPhone trước khi quyết định. Đội ngũ kỹ thuật HaLong Connect đồng hành cài đặt và tinh chỉnh từ điển địa danh theo tuyến ruột.
+              </p>
+              <span class="stat-highlight">Kích hoạt nhanh 5 phút</span>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 02 CTA Bar -->
+      <div class="product-cta-bar bento-spotlight" data-reveal>
+        <div class="product-cta-text">
+          <strong>Trải nghiệm sự nhàn nhã và chủ động trên mỗi cung đường chạy dịch vụ</strong>
+          <span>Đăng ký nhận suất dùng thử miễn phí trên iOS hoặc tham khảo các gói tháng linh hoạt bên dưới.</span>
+        </div>
+        <div class="product-cta-buttons">
+          <a href="#bang-gia" class="btn btn-surface btn-lg">
+            <i class="fa-solid fa-tags"></i>
+            <span>Xem bảng giá gói tháng</span>
+          </a>
+          <button type="button" class="btn btn-crimson btn-lg btn-shimmer" data-open-modal="register" data-preset="ios-trial">
+            <i class="fa-brands fa-apple"></i>
+            <span>Đăng ký dùng thử trên iPhone</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       PRICING SECTION: BẢNG GIÁ GÓI THÁNG & MỞ ROOM (#bang-gia)
+       ======================================================================== -->
+  <section id="bang-gia" class="pricing-section">
+    <div class="container">
+      <div class="pricing-header-row" data-reveal>
+        <div class="section-heading" style="margin-bottom: 0;">
+          <div class="eyebrow-pill">
+            <span class="eyebrow-dot"></span>
+            <span>Bảng Giá Minh Bạch · Linh Hoạt Theo Nhu Cầu</span>
+          </div>
+          <h2>Đầu tư tinh gọn cho <span>hiệu suất dài hạn</span></h2>
+          <p>Chính sách dùng thử miễn phí trên iPhone cho tài xế mới và gói triển khai may đo riêng cho từng Chủ sàn.</p>
+        </div>
+
+        <div class="billing-toggle" role="group" aria-label="Chọn chu kỳ gói tháng tài xế">
+          <button type="button" class="billing-btn active" data-billing="monthly">Theo Tháng</button>
+          <button type="button" class="billing-btn" data-billing="quarterly">
+            Gói Quý 3 Tháng <span class="save-tag">-20%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="saas-pricing-grid tabular">
+        <!-- Plan 1: iOS Free Trial -->
+        <article class="plan-card bento-spotlight" data-reveal data-delay="0">
+          <span class="plan-audience">Tài xế iOS · Khởi đầu</span>
+          <h3>Trải Nghiệm Trên iPhone</h3>
+          <div class="plan-price">
+            <strong>0đ</strong>
+            <span>/ đăng ký dùng thử</span>
+          </div>
+          <p class="plan-subnote">Kiểm chứng thực tế độ nhạy &lt; 15ms và trợ lý giọng nói trên chính lộ trình bạn đang chạy.</p>
+
+          <ul class="plan-list">
+            <li><i class="fa-solid fa-check"></i> <span>Thiết lập bộ lọc tuyến &amp; khung giờ cá nhân hóa</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Trải nghiệm tốc độ phân tích lịch &lt; 15ms</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Tính năng đọc lịch giọng nói rảnh tay qua loa xe</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Kỹ thuật viên hỗ trợ hướng dẫn cài đặt 1-1 trên iOS</span></li>
+          </ul>
+
+          <button type="button" class="btn btn-surface" data-open-modal="register" data-preset="ios-trial">
+            Đăng ký dùng thử trên iPhone
+          </button>
+        </article>
+
+        <!-- Plan 2: iOS Monthly Pro (Featured) -->
+        <article class="plan-card featured bento-spotlight" data-reveal data-delay="120">
+          <span class="plan-popular-tag"><i class="fa-solid fa-fire"></i> Được tài xế chọn nhiều nhất</span>
+          <span class="plan-audience">Tài xế iOS · Chuyên nghiệp</span>
+          <h3>Trợ Lý iPhone · Gói Tháng</h3>
+          <div class="plan-price">
+            <strong id="pro-price-amount">299.000đ</strong>
+            <span id="pro-price-unit">/ tháng</span>
+          </div>
+          <p class="plan-subnote" id="pro-price-note">Chỉ tương đương ~10.000đ/ngày — không ràng buộc hợp đồng dài hạn, gia hạn linh hoạt.</p>
+
+          <ul class="plan-list">
+            <li><i class="fa-solid fa-check"></i> <span><strong>Không giới hạn</strong> tiêu chí tuyến, khung giờ &amp; mức cước sàn</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Từ điển địa danh Hà Nội – Nội Bài – Quảng Ninh – Hải Phòng chuyên sâu</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Đọc lịch bằng giọng nói ưu tiên qua Bluetooth / CarPlay</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Bảo mật riêng tư trên iPhone &amp; cập nhật phiên bản iOS mới miễn phí</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Hỗ trợ kỹ thuật ưu tiên 24/7 trong suốt quá trình vận hành</span></li>
+          </ul>
+
+          <button type="button" class="btn btn-crimson btn-shimmer" data-open-modal="register" data-preset="ios-monthly">
+            Đăng ký Gói Tháng iOS
+          </button>
+        </article>
+
+        <!-- Plan 3: Kế Toán AI for Room Owners -->
+        <article class="plan-card bento-spotlight" data-reveal data-delay="240">
+          <span class="plan-audience">Chủ nhóm · Điều hành sàn xe</span>
+          <h3>HaLong Connect · Kế Toán AI</h3>
+          <div class="plan-price">
+            <strong>Theo Room</strong>
+            <span>/ cấu hình riêng</span>
+          </div>
+          <p class="plan-subnote">Triển khai trọn gói theo quy mô thành viên và bộ quy tắc barem điểm đặc thù của từng sàn xe.</p>
+
+          <ul class="plan-list">
+            <li><i class="fa-solid fa-check"></i> <span>Đọc &amp; bóc tách hội thoại chốt chuyến tự động 24/7</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Lập trình barem điểm PASS &amp; ngoại tuyến riêng cho từng Room</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Quản lý công nợ, nhắc hạn đối soát &amp; xuất thống kê minh bạch</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Cổng quản trị Chủ hệ thống &amp; phân quyền Kế toán viên độc lập</span></li>
+            <li><i class="fa-solid fa-check"></i> <span>Đồng hành vận hành, tinh chỉnh từ vựng địa phương định kỳ</span></li>
+          </ul>
+
+          <button type="button" class="btn btn-surface" data-open-modal="register" data-preset="ke-toan-ai">
+            Liên hệ mở Room &amp; Nhận báo giá
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FAQ SECTION (#cau-hoi)
+       ======================================================================== -->
+  <section id="cau-hoi" class="faq-section">
+    <div class="container faq-grid">
+      <div class="section-heading" style="margin-bottom: 0;" data-reveal>
+        <div class="eyebrow-pill">
+          <span class="eyebrow-dot"></span>
+          <span>Giải Đáp Triển Khai</span>
+        </div>
+        <h2>Câu hỏi thường gặp từ <span>Chủ sàn &amp; Tài xế</span></h2>
+        <p>Đội ngũ kỹ thuật HaLong Connect Tech luôn sẵn sàng tư vấn trực tiếp 1-1 qua Hotline hoặc Zalo để phù hợp nhất với mô hình vận hành của bạn.</p>
+      </div>
+
+      <div class="faq-list" data-reveal data-delay="100">
+        <details class="faq-item" open>
+          <summary>Mỗi sàn xe có quy định tính điểm PASS khác nhau, Kế Toán AI có tùy chỉnh riêng được không?</summary>
+          <p>Hoàn toàn được. Trước khi vận hành chính thức, đội ngũ HaLong Connect Tech sẽ cấu hình bộ Barem điểm riêng theo đúng quy chế của Room bạn (bước điểm 0,25đ / 0,5đ / 1đ / 2đ, quy tắc gửi hàng hóa, lịch tỉnh ngoại tuyến và thời hạn tất toán công nợ).</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Các ca hủy chuyến hoặc đổi giá cước thỏa thuận riêng được Kế Toán AI xử lý thế nào?</summary>
+          <p>Hệ thống tự động nhận diện ngữ cảnh phản hồi hoặc lịch nằm ngoài khung giá sàn để đưa vào Hộp thư Xét duyệt cho kế toán xác nhận, kèm ghi chú lý do minh bạch — đảm bảo không bao giờ sai lệch điểm đối soát của thành viên.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Trợ lý Lọc &amp; Nhận Lịch Thông Minh hỗ trợ những dòng máy iPhone nào?</summary>
+          <p>Giải pháp được tối ưu mượt mà cho các dòng iPhone chạy iOS hiện hành, tiêu thụ rất ít năng lượng và tương thích hoàn hảo với kết nối âm thanh Bluetooth trên các dòng xe dịch vụ đời mới (VinFast, Toyota, Hyundai, Ford...).</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Tài xế đăng ký dùng thử trên iPhone cần chuẩn bị gì?</summary>
+          <p>Bạn chỉ cần để lại Số điện thoại / Zalo qua biểu mẫu đăng ký hoặc nhắn trực tiếp về Zalo hỗ trợ 035.514.6637. Kỹ thuật viên sẽ liên hệ hướng dẫn cài đặt và thiết lập sẵn các tuyến ruột (ví dụ Hà Nội ⇄ Hạ Long, Nội Bài) chỉ trong 5 phút.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final Crimson Ribbon CTA Banner -->
+  <section class="cta-banner-section">
+    <div class="container">
+      <div class="cta-banner-card" data-reveal>
+        <div class="cta-banner-content">
+          <span class="eyebrow-pill" style="background: rgba(255,255,255,0.12); color: #FFE4E6; border-color: rgba(255,255,255,0.22);">
+            HaLong Connect Tech · Đồng hành 24/7
+          </span>
+          <h2>Bắt đầu hiện đại hóa vận hành cùng HaLong Connect ngay hôm nay</h2>
+          <p>Liên hệ xem Demo trực tiếp phần mềm Kế Toán AI cho Chủ sàn hoặc kích hoạt suất dùng thử miễn phí Trợ lý Lịch Chuyến trên iPhone.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <button type="button" class="btn btn-white btn-lg" data-open-modal="register" data-preset="ios-trial">
+            <i class="fa-brands fa-apple"></i>
+            <span>Dùng thử trên iPhone</span>
+          </button>
+          <button type="button" class="btn btn-dark-outline btn-lg" data-open-modal="register" data-preset="ke-toan-ai">
+            <i class="fa-solid fa-building-user"></i>
+            <span>Liên hệ mở Room Kế Toán AI</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="partner-footer">
+    <div class="container">
+      <div class="partner-footer-top">
+        <div>
+          <a href="#top" class="brand" style="margin-bottom: 14px;">
+            <img src="assets/hc.png" alt="HaLong Connect" class="brand-mark">
+            <div class="brand-text">
+              <strong class="brand-name">HaLong<span>Connect</span></strong>
+              <small class="brand-sub">Tech Ecosystem</small>
+            </div>
+          </a>
+          <p>Nền tảng công nghệ điều phối, đối soát điểm chuyến thông minh và trợ lý hành trình iOS dành cho cộng đồng nhà xe dịch vụ chuyên nghiệp.</p>
+        </div>
+
+        <div>
+          <h4>Sản Phẩm Công Nghệ</h4>
+          <ul>
+            <li><a href="#ke-toan-ai">HaLong Connect · Kế Toán AI</a></li>
+            <li><a href="#tro-ly-iphone">Trợ lý Nhận Lịch iPhone (iOS)</a></li>
+            <li><a href="#bang-gia">Bảng giá gói tháng &amp; mở Room</a></li>
+            <li><a href="#cau-hoi">Tài liệu &amp; Câu hỏi thường gặp</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Hệ Sinh Thái HaLong Connect</h4>
+          <ul>
+            <li><a href="/">Đặt xe khách lẻ Hà Nội ⇄ Hạ Long</a></li>
+            <li><a href="/#services">Bảng giá vé ghép 450K &amp; Bao xe</a></li>
+            <li><a href="#top">Dành cho Chủ sàn &amp; Điều hành</a></li>
+            <li><a href="#tro-ly-iphone">Dành cho Tài xế dịch vụ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Liên Hệ Triển Khai</h4>
+          <ul>
+            <li><strong>Hotline / Zalo:</strong> <a href="tel:0355146637" class="tabular">035.514.6637</a></li>
+            <li><strong>Email:</strong> <a href="mailto:tech@halongconnect.com">tech@halongconnect.com</a></li>
+            <li><strong>Khu vực Hà Nội:</strong> Khuất Duy Tiến, Thanh Xuân</li>
+            <li><strong>Khu vực Quảng Ninh:</strong> Bãi Cháy, TP. Hạ Long</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="partner-footer-bottom">
+        <span>&copy; 2026 HaLong Connect Tech (halongconnect.com/doi-tac). Bảo lưu mọi quyền.</span>
+        <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+          <a href="/">← Trang chủ đặt xe hành khách</a>
+          <a href="https://zalo.me/0355146637" target="_blank" rel="noopener">Hỗ trợ kỹ thuật Zalo</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Connect Stack -->
+  <div class="floating-stack">
+    <button type="button" class="fab-btn fab-top" id="tech-back-top" title="Lên đầu trang" aria-label="Lên đầu trang">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+    <a href="https://zalo.me/0355146637" target="_blank" rel="noopener" class="fab-btn fab-zalo" title="Chat Zalo tư vấn kỹ thuật" aria-label="Chat Zalo tư vấn kỹ thuật">
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <rect width="48" height="48" rx="24" fill="#0068FF"/>
+        <path d="M13 18.5h8.2l-8.4 10.2v2.3h11.6v-2.8h-7.8l8.3-10.1v-2.4H13v2.8zm18.7 2.2c-2.9 0-5 2.2-5 5.3s2.1 5.3 5 5.3c1.5 0 2.7-.6 3.5-1.6v1.3H38V21h-2.8v1.3c-.8-1-2-1.6-3.5-1.6zm.5 8c-1.5 0-2.6-1.1-2.6-2.7s1.1-2.7 2.6-2.7 2.6 1.1 2.6 2.7-1.1 2.7-2.6 2.7z" fill="#fff"/>
+      </svg>
+    </a>
+    <a href="tel:0355146637" class="fab-btn fab-call" title="Gọi Hotline kỹ thuật 035.514.6637" aria-label="Gọi Hotline kỹ thuật">
+      <i class="fa-solid fa-phone"></i>
+    </a>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: ĐĂNG KÝ DÙNG THỬ iPHONE / LIÊN HỆ MỞ ROOM KẾ TOÁN AI
+       ======================================================================== -->
+  <div class="hc-modal-backdrop" id="modal-register" role="dialog" aria-modal="true" aria-labelledby="register-modal-title">
+    <div class="hc-modal">
+      <button type="button" class="modal-close" data-close-modal aria-label="Đóng cửa sổ">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div id="register-form-container">
+        <span class="eyebrow-pill">HaLong Connect Tech</span>
+        <h3 id="register-modal-title">Đăng ký trải nghiệm &amp; triển khai</h3>
+        <p>Điền thông tin bên dưới, chuyên viên kỹ thuật sẽ liên hệ hỗ trợ cấu hình 1-1 qua Zalo / Điện thoại trong ít phút.</p>
+
+        <form id="partner-lead-form" class="hc-form">
+          <label>
+            Giải pháp bạn quan tâm
+            <select id="lead-product" required>
+              <option value="ios-trial">Trợ lý iPhone (iOS) — Đăng ký dùng thử miễn phí</option>
+              <option value="ios-monthly">Trợ lý iPhone (iOS) — Đăng ký Gói Tháng Chuyên Nghiệp</option>
+              <option value="ke-toan-ai">HaLong Connect · Kế Toán AI — Xem Demo &amp; Mở Room Chủ sàn</option>
+            </select>
+          </label>
+
+          <label>
+            Họ và tên của bạn
+            <input type="text" id="lead-name" placeholder="Ví dụ: Anh Minh Đức / Chủ sàn Quảng Ninh" required>
+          </label>
+
+          <label>
+            Số điện thoại / Zalo nhận hỗ trợ
+            <input type="tel" id="lead-phone" placeholder="Nhập số điện thoại có dùng Zalo" required>
+          </label>
+
+          <label>
+            Tuyến chạy chính hoặc Quy mô Room (Không bắt buộc)
+            <textarea id="lead-note" rows="3" placeholder="Ví dụ: Chạy chuyên Hà Nội - Hạ Long trên iPhone 15 ProMax, hoặc Room 80 anh em cần đối soát điểm..."></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-crimson btn-lg btn-shimmer" style="width: 100%; margin-top: 4px;">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Gửi yêu cầu kích hoạt ngay</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="form-success-box" id="register-success-box">
+        <div class="success-check"><i class="fa-solid fa-check"></i></div>
+        <h3>Đã tiếp nhận yêu cầu thành công!</h3>
+        <p style="color: var(--muted); font-size: 14px; margin: 8px 0 18px;" id="register-success-summary">
+          Đội ngũ kỹ thuật HaLong Connect Tech sẽ liên hệ Zalo hỗ trợ bạn ngay.
+        </p>
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <a href="https://zalo.me/0355146637" target="_blank" rel="noopener" class="btn btn-crimson btn-shimmer" id="zalo-fasttrack-link">
+            <i class="fa-solid fa-comment-dots"></i>
+            <span>Nhắn Zalo kỹ thuật ngay (035.514.6637)</span>
+          </a>
+          <button type="button" class="btn btn-surface" data-close-modal>Đóng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: XEM DEMO TRỰC QUAN KẾ TOÁN AI
+       ======================================================================== -->
+  <div class="hc-modal-backdrop" id="modal-demo" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="hc-modal modal-wide">
+      <button type="button" class="modal-close" data-close-modal aria-label="Đóng cửa sổ">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <span class="eyebrow-pill">Interactive Product Tour</span>
+      <h3 id="demo-modal-title">Quy trình vận hành tự động của Kế Toán AI</h3>
+      <p>Khám phá 3 phân hệ cốt lõi đang vận hành thực tế cho các Room xe ghép &amp; xe hợp đồng tuyến Quảng Ninh – Hà Nội.</p>
+
+      <div class="demo-tabs" role="tablist">
+        <button type="button" class="demo-tab-btn active" data-demo-tab="step1">1. Đọc hội thoại chốt chuyến</button>
+        <button type="button" class="demo-tab-btn" data-demo-tab="step2">2. Áp Barem &amp; Duyệt ngoại tuyến</button>
+        <button type="button" class="demo-tab-btn" data-demo-tab="step3">3. Đối soát Công nợ &amp; Phân quyền</button>
+      </div>
+
+      <div class="demo-pane active" id="demo-step1">
+        <strong style="font-size: 15.5px; color: var(--ink);">Tự động nhận diện giao dịch chốt lịch từ ngôn ngữ tự nhiên 24/7</strong>
+        <p style="font-size: 13.5px; color: var(--muted); margin-top: 4px;">
+          Không bắt buộc thành viên phải gõ theo cú pháp cứng nhắc. AI tự động hiểu tin đăng lịch và phản hồi nhận chuyến để ghép cặp Giao – Nhận chính xác.
+        </p>
+        <div class="demo-step-grid">
+          <div class="demo-mini-card">
+            <strong>Tin gốc trong Room</strong>
+            <span>"Mai 7h30 bao 5c Bãi Cháy đi Thanh Xuân 1100k anh em ai tiện nhận"</span>
+          </div>
+          <div class="demo-mini-card">
+            <strong>Phản hồi xác nhận</strong>
+            <span>Tài xế nhận chuyến phản hồi xác nhận — hệ thống tự khớp danh tính 2 chiều.</span>
+          </div>
+          <div class="demo-mini-card">
+            <strong>Ghi sổ tức thì</strong>
+            <span>Tự động định tuyến Hạ Long ↔ Hà Nội (Bao 5 chỗ) · Ghi nhận ±2,00 điểm PASS.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-pane" id="demo-step2">
+        <strong style="font-size: 15.5px; color: var(--ink);">Chuẩn hóa Barem riêng từng Room &amp; Hộp thư Kế toán xét duyệt</strong>
+        <p style="font-size: 13.5px; color: var(--muted); margin-top: 4px;">
+          Mỗi Room có bảng giá sàn và nấc tính điểm độc lập (bước 0,25đ). Các ca đặc biệt được tách riêng để kế toán kiểm soát an toàn 100%.
+        </p>
+        <div class="demo-step-grid">
+          <div class="demo-mini-card">
+            <strong>Đa tuyến linh hoạt</strong>
+            <span>Hạ Long, Cẩm Phả, Móng Cái, Vân Đồn ↔ Hà Nội, Nội Bài, Hải Phòng &amp; Gửi đồ.</span>
+          </div>
+          <div class="demo-mini-card">
+            <strong>Xử lý hủy / đổi lịch</strong>
+            <span>Chuyến báo hủy khách hoặc cước ngoại tuyến tự chuyển về trạng thái Chờ kế toán duyệt.</span>
+          </div>
+          <div class="demo-mini-card">
+            <strong>Học mẫu câu mới</strong>
+            <span>Tùy chọn ghi nhớ cụm từ địa danh địa phương cho các lần xuất hiện kế tiếp.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-pane" id="demo-step3">
+        <strong style="font-size: 15.5px; color: var(--ink);">Sổ cái Công nợ minh bạch &amp; Cổng quản trị Chủ hệ thống</strong>
+        <p style="font-size: 13.5px; color: var(--muted); margin-top: 4px;">
+          Chấm dứt hoàn toàn việc cộng sổ tay cuối tuần và thắc mắc điểm số giữa các thành viên trong nhóm.
+        </p>
+        <div class="demo-step-grid">
+          <div class="demo-mini-card">
+            <strong>Cân đối điểm âm / dương</strong>
+            <span>Xem ngay tổng điểm từng thành viên, lịch sử chi tiết từng chuyến đã giao &amp; đã nhận.</span>
+          </div>
+          <div class="demo-mini-card">
+            <strong>Phân quyền Kế toán</strong>
+            <span>Chủ sàn tạo tài khoản riêng cho từng kế toán phụ trách từng Room, bảo mật tuyệt đối.</span>
+          </div>
+          <div class="demo-mini-card">
+            <strong>Xuất báo cáo 1 chạm</strong>
+            <span>Trích xuất bảng tổng kết định kỳ sạch đẹp để thông báo đối soát nhanh trong nhóm.</span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; flex-wrap: wrap;">
+        <span style="font-size: 13px; color: var(--muted);">Muốn xem trực tiếp trên dữ liệu mẫu Room thực tế?</span>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <a href="https://zalo.me/0355146637" target="_blank" rel="noopener" class="btn btn-surface">
+            <i class="fa-solid fa-video"></i> Đặt lịch Demo 1-1 qua Zalo
+          </a>
+          <button type="button" class="btn btn-crimson btn-shimmer" id="demo-to-register-btn">
+            Liên hệ mở Room ngay →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="doi-tac.js"></script>
+</body>
+</html>
